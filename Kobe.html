@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kobe Bryant - La Historia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #0a0a0a;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Animación de fondo con partículas */
+        #particles-bg {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(180deg, #0a0a0a 0%, #1a0a2e 100%);
+        }
+
+        .particle {
+            position: absolute;
+            background-color: #fdb927;
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float 15s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            25% { transform: translateY(-100px) translateX(50px); }
+            50% { transform: translateY(-50px) translateX(-30px); }
+            75% { transform: translateY(-120px) translateX(20px); }
+        }
+
+        /* Header mejorado */
+        header {
+            position: relative;
+            background: linear-gradient(135deg, #552583 0%, #fdb927 100%);
+            padding: 100px 20px;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23000000" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,160C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+            background-size: cover;
+        }
+
+        header h1 {
+            font-size: 72px;
+            margin-bottom: 10px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.7);
+            animation: slideDown 1s ease-out;
+            letter-spacing: 3px;
+        }
+
+        header p {
+            font-size: 24px;
+            opacity: 0.95;
+            animation: slideUp 1s ease-out;
+        }
+
+        .number-24 {
+            font-size: 120px;
+            color: #fdb927;
+            opacity: 0.2;
+            position: absolute;
+            right: 50px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-weight: bold;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Secciones mejoradas */
+        section {
+            background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+            margin: 30px 0;
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.6s ease-out;
+            border: 1px solid rgba(253, 185, 39, 0.1);
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        section:hover {
+            box-shadow: 0 12px 48px rgba(253, 185, 39, 0.2);
+            border: 1px solid rgba(253, 185, 39, 0.3);
+        }
+
+        h2 {
+            color: #fdb927;
+            font-size: 42px;
+            margin-bottom: 30px;
+            border-bottom: 4px solid #552583;
+            padding-bottom: 15px;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100px;
+            height: 4px;
+            background: #fdb927;
+            animation: expandLine 2s ease-out;
+        }
+
+        @keyframes expandLine {
+            from { width: 0; }
+            to { width: 100px; }
+        }
+
+        h3 {
+            color: #fdb927;
+            font-size: 28px;
+            margin-top: 30px;
+            margin-bottom: 20px;
+        }
+
+        p {
+            line-height: 1.9;
+            margin-bottom: 20px;
+            font-size: 17px;
+        }
+
+        /* Galería de imágenes */
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .image-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            cursor: pointer;
+            height: 250px;
+            background: linear-gradient(135deg, #552583 0%, #fdb927 100%);
+            transition: transform 0.3s ease;
+        }
+
+        .image-card:hover {
+            transform: scale(1.05) rotate(2deg);
+        }
+
+        .image-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.9;
+            transition: opacity 0.3s ease;
+        }
+
+        .image-card:hover img {
+            opacity: 1;
+        }
+
+        .image-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.9));
+            padding: 20px;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .image-card:hover .image-overlay {
+            transform: translateY(0);
+        }
+
+        /* Tarjetas de estadísticas mejoradas */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #552583 0%, #333 100%);
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            border-left: 5px solid #fdb927;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(253, 185, 39, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .stat-card:hover::before {
+            left: 100%;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(253, 185, 39, 0.4);
+        }
+
+        .stat-card h4 {
+            color: #fdb927;
+            font-size: 48px;
+            margin-bottom: 10px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover h4 {
+            transform: scale(1.1);
+        }
+
+        .stat-card p {
+            color: #ccc;
+            margin: 0;
+            font-size: 14px;
+        }
+
+        /* Citas mejoradas */
+        .quote {
+            background: linear-gradient(135deg, #552583 0%, #3d1a5f 100%);
+            padding: 40px;
+            border-radius: 12px;
+            margin: 40px 0;
+            font-style: italic;
+            font-size: 22px;
+            text-align: center;
+            border-left: 6px solid #fdb927;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(85, 37, 131, 0.5);
+        }
+
+        .quote::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 30px;
+            font-size: 120px;
+            color: rgba(253, 185, 39, 0.2);
+            font-family: Georgia, serif;
+        }
+
+        /* Mamba Mentality especial */
+        .mamba-mentality {
+            background: linear-gradient(135deg, #000000 0%, #552583 100%);
+            padding: 40px;
+            border-radius: 12px;
+            margin: 30px 0;
+            border: 2px solid #fdb927;
+            position: relative;
+        }
+
+        .mamba-icon {
+            font-size: 60px;
+            text-align: center;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        /* Lista mejorada */
+        ul {
+            margin-left: 20px;
+            margin-top: 15px;
+        }
+
+        li {
+            margin-bottom: 15px;
+            line-height: 1.8;
+            position: relative;
+            padding-left: 10px;
+        }
+
+        li::before {
+            content: '🏀';
+            position: absolute;
+            left: -25px;
+        }
+
+        .highlight {
+            color: #fdb927;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(253, 185, 39, 0.5);
+        }
+
+        /* Contador animado */
+        .counter {
+            font-size: 56px;
+            font-weight: bold;
+            color: #fdb927;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            margin: 40px 0;
+            padding-left: 30px;
+            border-left: 3px solid #552583;
+        }
+
+        .timeline-item {
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -36px;
+            top: 0;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #fdb927;
+            border: 3px solid #552583;
+        }
+
+        .timeline-year {
+            font-size: 24px;
+            color: #fdb927;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        /* Footer mejorado */
+        footer {
+            background: linear-gradient(135deg, #000000 0%, #552583 100%);
+            text-align: center;
+            padding: 50px 20px;
+            margin-top: 60px;
+            border-top: 3px solid #fdb927;
+        }
+
+        footer p {
+            color: #ccc;
+            margin: 10px 0;
+        }
+
+        /* Botón scroll to top */
+        #scrollTop {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #552583, #fdb927);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            display: none;
+            z-index: 1000;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+
+        #scrollTop:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(253, 185, 39, 0.5);
+        }
+
+        #scrollTop.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Video placeholder */
+        .video-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            margin: 30px 0;
+            background: #000;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid #552583;
+        }
+
+        .video-placeholder {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+            color: #fdb927;
+            font-size: 24px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 { font-size: 48px; }
+            header p { font-size: 18px; }
+            .number-24 { font-size: 80px; right: 20px; }
+            section { padding: 30px 20px; }
+            h2 { font-size: 32px; }
+            .quote { font-size: 18px; padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Fondo de partículas -->
+    <div id="particles-bg"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="number-24">24</div>
+        <h1>KOBE BRYANT</h1>
+        <p>La Historia de una Leyenda</p>
+    </header>
+
+    <!-- Botón scroll to top -->
+    <button id="scrollTop" onclick="scrollToTop()">↑</button>
+
+    <div class="container">
+        <!-- INTRODUCCIÓN -->
+        <section id="introduccion">
+            <h2>🏆 Introducción</h2>
+            <p>
+                Kobe Bean Bryant fue mucho más que un jugador de baloncesto. Fue un ícono, una leyenda 
+                y una inspiración para millones de personas alrededor del mundo. Su legado trasciende 
+                las canchas de la NBA y se mantiene vivo en cada persona que adoptó su filosofía de vida.
+            </p>
+            <p>
+                Esta página web tiene como objetivo dar a conocer todo sobre su historia, cómo fue como 
+                jugador y persona, y lo más importante: <span class="highlight">su mentalidad</span>. 
+                La mentalidad que lo llevó a convertirse en uno de los más grandes de todos los tiempos.
+            </p>
+
+            <!-- Galería de momentos icónicos -->
+            <div class="image-gallery">
+                <div class="image-card" style="background: linear-gradient(135deg, #552583 0%, #000 100%);">
+                    <div style="display: flex; align-items: center; justify-content: center; height: 100%; font-size: 80px;">🏀</div>
+                    <div class="image-overlay">
+                        <h4 style="color: #fdb927;">El Mamba</h4>
+                        <p>Black Mamba - Su apodo legendario</p>
+                    </div>
+                </div>
+                <div class="image-card" style="background: linear-gradient(135deg, #fdb927 0%, #552583 100%);">
+                    <div style="display: flex; align-items: center; justify-content: center; height: 100%; font-size: 80px;">🏆</div>
+                    <div class="image-overlay">
+                        <h4 style="color: #fdb927;">5 Campeonatos</h4>
+                        <p>Dinastía Lakers</p>
+                    </div>
+                </div>
+                <div class="image-card" style="background: linear-gradient(135deg, #000 0%, #fdb927 100%);">
+                    <div style="display: flex; align-items: center; justify-content: center; height: 100%; font-size: 80px;">⭐</div>
+                    <div class="image-overlay">
+                        <h4 style="color: #fdb927;">18× All-Star</h4>
+                        <p>Excelencia continua</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quote">
+                "La mayoría de la gente quiere alcanzar sus metas, pero yo me obsesiono con ellas."
+                <br><br>- Kobe Bryant
+            </div>
+        </section>
+
+        <!-- BIOGRAFÍA -->
+        <section id="biografia">
+            <h2>📖 Historia y Biografía</h2>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-year">1978</div>
+                    <h3>Los Inicios</h3>
+                    <p>
+                        Kobe Bryant nació el 23 de agosto de 1978 en Filadelfia, Pennsylvania. Desde pequeño 
+                        mostró un talento excepcional para el baloncesto, influenciado por su padre Joe Bryant, 
+                        quien también fue jugador profesional de la NBA.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">1984-1991</div>
+                    <h3>Años en Italia</h3>
+                    <p>
+                        A los 6 años, su familia se mudó a Italia donde su padre continuó su carrera. Esta 
+                        experiencia internacional moldeó su carácter y le dio una perspectiva única del mundo.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">1996</div>
+                    <h3>Draft NBA</h3>
+                    <p>
+                        Con apenas 17 años, Kobe fue seleccionado en el draft de la NBA directamente 
+                        desde la preparatoria. Los Charlotte Hornets lo eligieron en la posición 13, pero 
+                        inmediatamente fue traspasado a Los Angeles Lakers, equipo con el que pasaría toda su 
+                        carrera de 20 años.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">2000-2002</div>
+                    <h3>Three-Peat</h3>
+                    <p>
+                        Tres campeonatos consecutivos junto a Shaquille O'Neal, estableciendo una dinastía 
+                        en Los Angeles.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">2006</div>
+                    <h3>81 Puntos</h3>
+                    <p>
+                        Anotó 81 puntos contra los Toronto Raptors, la segunda mayor anotación en un juego 
+                        en la historia de la NBA.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">2009-2010</div>
+                    <h3>Back-to-Back</h3>
+                    <p>
+                        Ganó dos campeonatos más consecutivos, demostrando su capacidad de liderar al equipo.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">2016</div>
+                    <h3>Despedida Épica</h3>
+                    <p>
+                        60 puntos en su último juego. Una despedida digna de una leyenda.
+                    </p>
+                </div>
+            </div>
+
+            <h3>📊 Estadísticas Impresionantes</h3>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h4 class="counter" data-target="20">0</h4>
+                    <p>Temporadas en Lakers</p>
+                </div>
+                <div class="stat-card">
+                    <h4 class="counter" data-target="5">0</h4>
+                    <p>Campeonatos NBA</p>
+                </div>
+                <div class="stat-card">
+                    <h4 class="counter" data-target="18">0</h4>
+                    <p>All-Star Selections</p>
+                </div>
+                <div class="stat-card">
+                    <h4 class="counter" data-target="33643">0</h4>
+                    <p>Puntos Totales</p>
+                </div>
+                <div class="stat-card">
+                    <h4 class="counter" data-target="81">0</h4>
+                    <p>Puntos en un Juego</p>
+                </div>
+                <div class="stat-card">
+                    <h4 class="counter" data-target="2">0</h4>
+                    <p>Medallas Olímpicas</p>
+                </div>
+            </div>
+
+            <h3>🏅 Logros Destacados</h3>
+            <ul>
+                <li>2× Campeón de Anotación de la NBA (2006, 2007)</li>
+                <li>15× NBA All-NBA Team</li>
+                <li>12× NBA All-Defensive Team</li>
+                <li>2× MVP de las Finales</li>
+                <li>Medalla de oro olímpica (2008, 2012)</li>
+                <li>Premio Oscar por su cortometraje "Dear Basketball" (2018)</li>
+                <li>81 puntos en un solo juego - 22 de enero de 2006</li>
+                <li>Números 8 y 24 retirados por Los Angeles Lakers</li>
+            </ul>
+
+            <h3>💼 Influencia y Patrocinios</h3>
+            <p>
+                Kobe no solo dominó en la cancha, sino que también fue un ícono cultural. Su influencia 
+                se extendió globalmente, especialmente en países como China, Italia y toda Latinoamérica. 
+                Trabajó con marcas como Nike, Coca-Cola, Mercedes-Benz, y creó su propia línea de 
+                calzado que revolucionó el mercado del baloncesto.
+            </p>
+
+            <div class="video-container">
+                <div class="video-placeholder">
+                    <br>
+                    <small style="font-size: 16px; display: block; margin-top: 10px;">
+                    </small>
+                    <video width="640" height="360" controls>
+    <source src="video.mp4" type="video/mp4">
+   
+</video>
+                </div>
+            </div>
+        </section>
+
+        <!-- MAMBA MENTALITY -->
+        <section id="mentalidad">
+            <h2>🐍 La Mamba Mentality</h2>
+            
+            <div class="mamba-icon">🐍</div>
+
+            <div class="mamba-mentality">
+                <h3>¿Qué es la Mamba Mentality?</h3>
+                <p>
+                    La Mamba Mentality es la filosofía de vida que Kobe Bryant desarrolló a lo largo de 
+                    su carrera. No se trata solo de baloncesto, sino de una forma de abordar cualquier 
+                    desafío en la vida con:
+                </p>
+                <ul>
+                    <li><strong style="color: #fdb927;">Dedicación absoluta:</strong> Trabajar más duro que todos los demás</li>
+                    <li><strong style="color: #fdb927;">Atención al detalle:</strong> Perfeccionar cada aspecto de tu craft</li>
+                    <li><strong style="color: #fdb927;">Resiliencia:</strong> Nunca rendirse ante la adversidad</li>
+                    <li><strong style="color: #fdb927;">Curiosidad constante:</strong> Siempre buscar mejorar y aprender</li>
+                    <li><strong style="color: #fdb927;">Competitividad:</strong> Competir contra ti mismo cada día</li>
+                </ul>
+            </div>
+
+            <div class="quote">
+                "La Mamba Mentality significa buscar constantemente tratar de ser la mejor versión de 
+                ti mismo. Eso es lo que la mentalidad significa. No significa lograr el éxito y 
+                descansar en eso."
+                <br><br>- Kobe Bryant
+            </div>
+
+            <p>
+                Esta mentalidad inspiró a atletas de todos los deportes, emprendedores, artistas y 
+                personas de todas las profesiones. Kobe demostró que con trabajo duro, disciplina y 
+                pasión, los límites son solo mentales.
+            </p>
+
+            <h3>🏀 Lecciones para Jugadores de Basket</h3>
+            <p>
+                Para los amantes del baloncesto y jugadores que buscan mejorar, Kobe dejó enseñanzas 
+                invaluables:
+            </p>
+            <ul>
+                <li>Entrena cuando otros descansan - La práctica a las 4 AM</li>
+                <li>Estudia el juego obsesivamente - Conoce a tu rival mejor que él mismo</li>
+                <li>Convierte tus debilidades en fortalezas</li>
+                <li>La preparación mental es tan importante como la física</li>
+                <li>El fracaso es parte del proceso de éxito</li>
+                <li>La atención al detalle marca la diferencia</li>
+                <li>Sé implacable en la búsqueda de la excelencia</li>
+            </ul>
+
+            <div class="image-gallery">
+                <div class="image-card" style="background: linear-gradient(135deg, #000 0%, #552583 100%);">
+                    <div style="display: flex; align-items: center; justify-content: center; height: 100%; font-size: 60px;">💪</div>
+                    <div class="image-overlay">
+                        <h4 style="color: #fdb927;">Trabajo Duro</h4>
+                        <p>Entrenando a las 4 AM</p>
+                    </div>
+                </div>
+                <div class="image-card" style="background: linear-gradient(135deg, #552583 0%, #fdb927 100%);">
+                    <div style="display: flex; align-items: center; justify-content: center; height: 100%; font-size: 60px;">🧠</div>
+                    <div class="image-overlay">
+                        <h4 style="color: #fdb927;">Mentalidad</h4>
+                        <p>El poder de la mente</p>
+                    </div>
+                </div>
+                <div class="image-card" style="background: linear-gradient(135deg, #fdb927 0%, #000 100%);">
+                    <div style="display: flex; align-items: center; justify-content: center; height: 100%; font-size: 60px;">🎯</div>
+                    <div class="image-overlay">
+                        <h4 style="color: #fdb927;">Enfoque</h4>
+                        <p>Obsesión por mejorar</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONCLUSIÓN -->
+        <section id="conclusion">
+            <h2>💜 Conclusión</h2>
+            <p>
+                Kobe Bryant dejó este mundo el 26 de enero de 2020 en un trágico accidente de 
+                helicóptero junto a su hija Gianna y otras siete personas. Sin embargo, su legado 
+                vive eternamente.
+            </p>
+            <p>
+                No fue solo un jugador que acumuló estadísticas impresionantes o ganó campeonatos. 
+                Kobe fue alguien que nos enseñó que la grandeza no es un don, es una elección. Una 
+                elección que hacemos cada día cuando decidimos dar lo mejor de nosotros mismos.
+            </p>
+            <p>
+                Su Mamba Mentality continúa inspirando a millones de personas a perseguir sus sueños 
+                con la misma intensidad, pasión y dedicación que él mostró durante toda su vida. 
+                Desde las canchas de baloncesto hasta las salas de juntas, desde los estudios de arte 
+                hasta los laboratorios de ciencia, el espíritu de Kobe vive en todos aquellos que se 
+                niegan a conformarse con la mediocridad.
+            </p>
+
+            <div class="stats-grid" style="margin-top: 40px;">
+                <div class="stat-card">
+                    <h4 style="font-size: 72px;">8</h4>
+                    <p>Primer número retirado</p>
+                </div>
+                <div class="stat-card">
+                    <h4 style="font-size: 72px;">24</h4>
+                    <p>Segundo número retirado</p>
+                </div>
+            </div>
+
+            <div class="quote">
+                "Todo lo negativo (presión, desafíos) es toda una oportunidad para mí de crecer."
+                <br><br>- Kobe Bryant
+            </div>
+
+            <p style="text-align: center; font-size: 24px; margin-top: 40px;">
+                Gracias, Kobe, por mostrarnos el camino. Tu historia, tu mentalidad y tu legado 
+                seguirán inspirando generaciones futuras.
+            </p>
+
+            <p style="text-align: center; font-size: 32px; margin-top: 30px;">
+                <span class="highlight">Mamba Forever 💜💛</span>
+            </p>
+
+            <div style="text-align: center; margin-top: 40px; font-size: 100px;">
+                🐍🏀🏆
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p style="font-size: 24px; color: #fdb927; margin-bottom: 20px;">MAMBA OUT</p>
+        <p>&copy; 2024 Kobe Bryant - The History</p>
+        <p>Página creada en honor a una leyenda</p>
+        <p style="margin-top: 20px;">Mamba Forever 🐍 | #8 #24</p>
+        <p style="font-size: 12px; margin-top: 20px; color: #666;">
+            "El trabajo más importante empieza cuando nadie está mirando"
+        </p>
+    </footer>
+
+    <script>
+        // Crear partículas en el fondo
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles-bg');
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                particle.style.width = Math.random() * 5 + 2 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDuration = Math.random() * 10 + 10 + 's';
+                particle.style.animationDelay = Math.random() * 5 + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Animación de scroll reveal
+        function revealOnScroll() {
+            const sections = document.querySelectorAll('section');
+            sections.forEach(section => {
+                const sectionTop = section.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                if (sectionTop < windowHeight * 0.8) {
+                    section.classList.add('visible');
+                }
+            });
+        }
+
+        // Contador animado
+        function animateCounters() {
+            const counters = document.querySelectorAll('.counter');
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-target'));
+                const duration = 2000;
+                const increment = target / (duration / 16);
+                let current = 0;
+
+                const updateCounter = () => {
+                    current += increment;
+                    if (current < target) {
+                        counter.textContent = Math.floor(current).toLocaleString();
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counter.textContent = target.toLocaleString();
+                    }
+                };
+
+                // Observador para iniciar cuando sea visible
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting && counter.textContent === '0') {
+                            updateCounter();
+                        }
+                    });
+                });
+                observer.observe(counter);
+            });
+        }
+
+        // Botón scroll to top
+        function handleScrollButton() {
+            const scrollBtn = document.getElementById('scrollTop');
+            if (window.pageYOffset > 300) {
+                scrollBtn.classList.add('show');
+            } else {
+                scrollBtn.classList.remove('show');
+            }
+        }
+
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Event Listeners
+        window.addEventListener('scroll', () => {
+            revealOnScroll();
+            handleScrollButton();
+        });
+
+        window.addEventListener('load', () => {
+            createParticles();
+            revealOnScroll();
+            animateCounters();
+        });
+
+        // Efecto de hover en las tarjetas
+        document.querySelectorAll('.stat-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px) rotate(2deg)';
+            });
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(-10px) rotate(0deg)';
+            });
+        });
+
+        // Animación suave al hacer click en links internos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Easter egg: Kobe quotes aleatorias al hacer triple click
+        const kobeQuotes = [
+            "I can't relate to lazy people. We don't speak the same language.",
+            "The most important thing is to try and inspire people so that they can be great in whatever they want to do.",
+            "I have self-doubt. I have insecurity. I have fear of failure. I have nights when I show up at the arena and I'm like, 'My back hurts, my feet hurt, my knees hurt. I don't have it. I just want to chill.' We all have self-doubt.",
+            "Everything negative – pressure, challenges – is all an opportunity for me to rise.",
+            "I'll do whatever it takes to win games, whether it's sitting on a bench waving a towel, handing a cup of water to a teammate, or hitting the game-winning shot."
+        ];
+
+        let clickCount = 0;
+        let clickTimer;
+
+        document.addEventListener('click', function() {
+            clickCount++;
+            clearTimeout(clickTimer);
+            
+            if (clickCount === 3) {
+                const randomQuote = kobeQuotes[Math.floor(Math.random() * kobeQuotes.length)];
+                alert('🐍 Kobe dice: "' + randomQuote + '"');
+                clickCount = 0;
+            }
+            
+            clickTimer = setTimeout(() => {
+                clickCount = 0;
+            }, 500);
+        });
+
+        console.log('%c🐍 MAMBA MENTALITY 🐍', 'color: #fdb927; font-size: 30px; font-weight: bold; background: #552583; padding: 10px;');
+        console.log('%cSi estás viendo esto, tienes la curiosidad de un campeón. ¡Sigue así!', 'color: #fdb927; font-size: 14px;');
+    </script>
+</body>
+</html>
